@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>צבע אדום Overlay</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --red: #e01e1e;
+      --red-dark: #900f0f;
+      --red-glow: rgba(224,30,30,0.4);
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --text: #f0f0f0;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Heebo', sans-serif;
+      direction: rtl;
+      overflow-x: hidden;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding: 40px 20px;
+    }
+
+    /* רקע - פולסים */
+    .pulse-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid var(--red-glow);
+      animation: pulse-out 4s ease-out infinite;
+      pointer-events: none;
+    }
+    .pulse-ring:nth-child(1) { width: 300px; height: 300px; animation-delay: 0s; }
+    .pulse-ring:nth-child(2) { width: 500px; height: 500px; animation-delay: 1s; }
+    .pulse-ring:nth-child(3) { width: 700px; height: 700px; animation-delay: 2s; }
+    .pulse-ring:nth-child(4) { width: 900px; height: 900px; animation-delay: 3s; }
+
+    @keyframes pulse-out {
+      0%   { opacity: 0.8; transform: scale(0.8); }
+      100% { opacity: 0;   transform: scale(1.2); }
+    }
+
+    /* אייקון סירנה */
+    .siren-wrap {
+      position: relative;
+      margin-bottom: 40px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-12px); }
+    }
+
+    .siren-icon {
+      font-size: 96px;
+      filter: drop-shadow(0 0 30px var(--red-glow));
+      display: block;
+      animation: glow-pulse 1.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow-pulse {
+      from { filter: drop-shadow(0 0 20px rgba(224,30,30,0.3)); }
+      to   { filter: drop-shadow(0 0 50px rgba(224,30,30,0.8)); }
+    }
+
+    /* כותרת */
+    .hero-title {
+      font-size: clamp(42px, 8vw, 80px);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: -1px;
+    }
+
+    .hero-title span {
+      color: var(--red);
+      display: inline-block;
+      animation: flicker 5s infinite;
+    }
+
+    @keyframes flicker {
+      0%, 95%, 100% { opacity: 1; }
+      96% { opacity: 0.7; }
+      97% { opacity: 1; }
+      98% { opacity: 0.5; }
+      99% { opacity: 1; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(16px, 3vw, 22px);
+      font-weight: 300;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 50px;
+      max-width: 500px;
+    }
+
+    /* כפתורי הורדה */
+    .download-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 60px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 4px;
+      font-family: 'Heebo', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--red);
+      color: white;
+      box-shadow: 0 0 30px var(--red-glow);
+    }
+
+    .btn-primary:hover {
+      background: #ff2222;
+      box-shadow: 0 0 50px rgba(224,30,30,0.7);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid #333;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--red);
+      color: var(--red);
+      transform: translateY(-2px);
+    }
+
+    /* מוקאפ */
+    .mockup {
+      position: relative;
+      width: 320px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid #222;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.8), 0 0 0 1px #1a1a1a;
+    }
+
+    .mockup-desktop {
+      background: linear-gradient(135deg, #1a3a1a 0%, #0d2a0d 50%, #1a3a1a 100%);
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* קווי שדה */
+    .field-lines {
+      position: absolute;
+      inset: 0;
+      opacity: 0.3;
+    }
+    .field-lines::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.03) 20px,
+        rgba(255,255,255,0.03) 21px
+      );
+    }
+
+    .overlay-preview {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 140px;
+      background: rgba(0,0,0,0.6);
+      backdrop-filter: blur(4px);
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .overlay-header {
+      background: rgba(160,0,0,0.9);
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .alert-row {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: white;
+      background: linear-gradient(90deg, #e07000, #ff9500);
+      margin: 4px;
+      border-radius: 2px;
+      animation: alert-slide 3s ease-in-out infinite;
+    }
+
+    .alert-row:nth-child(3) { animation-delay: 0.5s; opacity: 0.85; }
+
+    @keyframes alert-slide {
+      0%, 100% { transform: translateX(0); }
+      50%       { transform: translateX(-2px); }
+    }
+
+    .mockup-taskbar {
+      background: rgba(20,20,20,0.95);
+      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid #2a2a2a;
+    }
+
+    .taskbar-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 8px var(--red-glow);
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .taskbar-time {
+      margin-right: auto;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* ===== FEATURES ===== */
+    .features {
+      padding: 100px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 900;
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section-title span { color: var(--red); }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: var(--bg2);
+      border: 1px solid #1e1e1e;
+      border-radius: 8px;
+      padding: 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 3px;
+      height: 0;
+      background: var(--red);
+      transition: height 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: #2a2a2a;
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .feature-card:hover::before { height: 100%; }
+
+    .feature-icon {
+      font-size: 36px;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== HOW IT WORKS ===== */
+    .how {
+      padding: 100px 20px;
+      background: var(--bg2);
+    }
+
+    .how-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+    }
+
+    .steps::before {
+      content: '';
+      position: absolute;
+      right: 19px;
+      top: 20px;
+      bottom: 20px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--red), transparent);
+    }
+
+    .step {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      padding: 24px 0;
+    }
+
+    .step-num {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: var(--red);
+      color: white;
+      font-weight: 900;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px var(--red-glow);
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-content h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* ===== REQUIREMENTS ===== */
+    .requirements {
+      padding: 80px 20px;
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .req-grid {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .req-item {
+      background: var(--bg2);
+      border: 1px solid #1e1e1e;
+      border-radius: 6px;
+      padding: 20px 28px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .req-item strong {
+      display: block;
+      color: var(--text);
+      font-size: 16px;
+      margin-bottom: 4px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid #1a1a1a;
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--red); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== BADGE ===== */
+    .badge {
+      display: inline-block;
+      background: rgba(224,30,30,0.15);
+      border: 1px solid rgba(224,30,30,0.3);
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 20px;
+      letter-spacing: 1px;
+    }
+
+    /* scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+  <div class="pulse-ring"></div>
+
+  <div class="siren-wrap">
+    <span class="siren-icon">🚨</span>
+  </div>
+
+  <div class="badge">גרסה 1.0 · Windows</div>
+
+  <h1 class="hero-title">
+    <span>צבע אדום</span> Overlay
+  </h1>
+  <p class="hero-subtitle">
+    התראות צבע אדום בזמן אמת — שקוף על שולחן העבודה, תמיד גלוי, אף פעם לא מפריע
+  </p>
+
+  <div class="download-buttons">
+    <a href="#download" class="btn btn-primary">
+      ⬇ הורד עכשיו (Setup.exe)
+    </a>
+    <a href="#how" class="btn btn-secondary">
+      איך זה עובד?
+    </a>
+  </div>
+
+  <!-- מוקאפ -->
+  <div class="mockup fade-in">
+    <div class="mockup-desktop">
+      <div class="field-lines"></div>
+      <div class="overlay-preview">
+        <div class="overlay-header">🔴 צבע אדום</div>
+        <div class="alert-row">מטולה</div>
+        <div class="alert-row">משגב עם</div>
+      </div>
+    </div>
+    <div class="mockup-taskbar">
+      <div class="taskbar-icon">🚨</div>
+      <span style="font-size:11px; color:#666;">צבע אדום Overlay</span>
+      <span class="taskbar-time">05:00</span>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <h2 class="section-title fade-in">למה <span>צבע אדום Overlay</span>?</h2>
+  <div class="features-grid">
+    <div class="feature-card fade-in">
+      <span class="feature-icon">👻</span>
+      <h3 class="feature-title">שקוף לגמרי</h3>
+      <p class="feature-desc">רואים רק את ההתראות עצמן. הרקע שקוף, לחיצות עכבר עוברות לחלונות מתחת.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">⚡</span>
+      <h3 class="feature-title">זמן אמת</h3>
+      <p class="feature-desc">מחובר ישירות לשרתי tzevaadom.co.il — מציג התראות ברגע שהן מתפרסמות.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">📌</span>
+      <h3 class="feature-title">תמיד על המסך</h3>
+      <p class="feature-desc">נשאר בפינה הימנית עליונה מעל כל חלון פתוח, בלי לחסום את העבודה.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">🖥️</span>
+      <h3 class="feature-title">מתאים לכל מסך</h3>
+      <p class="feature-desc">גובה חצי מסך דינמי — מתאים אוטומטית לכל רזולוציה.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">🔇</span>
+      <h3 class="feature-title">ללא הפרעות</h3>
+      <p class="feature-desc">אין חלון בטאסקבר, אין הודעות מטרידות. רק מידע נקי כשצריך.</p>
+    </div>
+    <div class="feature-card fade-in">
+      <span class="feature-icon">📦</span>
+      <h3 class="feature-title">התקנה פשוטה</h3>
+      <p class="feature-desc">Setup.exe אחד, מתקין תוך שניות, קיצור דרך על הדסקטופ.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="how-inner">
+    <h2 class="section-title fade-in">איך <span>מתקינים</span>?</h2>
+    <div class="steps">
+      <div class="step fade-in">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>הורד את קובץ ההתקנה</h3>
+          <p>לחץ על כפתור ההורדה וקבל קובץ <code style="color:var(--red)">צבע אדום Setup.exe</code></p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>הרץ את ההתקנה</h3>
+          <p>לחץ פעמיים על הקובץ ועקוב אחרי האשף. ההתקנה לוקחת פחות מדקה.</p>
+        </div>
+      </div>
+      <div class="step fade-in">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>זהו!</h3>
+          <p>האפליקציה תעלה אוטומטית ותופיע בפינה הימנית עליונה של המסך. לסגירה — קליק ימני על האייקון בשורת המשימות.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="requirements" id="download">
+  <h2 class="section-title fade-in">דרישות <span>מערכת</span></h2>
+  <div class="req-grid fade-in">
+    <div class="req-item">
+      <strong>🪟 Windows</strong>
+      Windows 10 / 11
+    </div>
+    <div class="req-item">
+      <strong>💻 ארכיטקטורה</strong>
+      64-bit (x64)
+    </div>
+    <div class="req-item">
+      <strong>🌐 אינטרנט</strong>
+      חיבור פעיל
+    </div>
+    <div class="req-item">
+      <strong>💾 נפח</strong>
+      ~250MB
+    </div>
+  </div>
+
+  <div style="margin-top: 50px;" class="fade-in">
+    <a href="#" class="btn btn-primary" style="font-size:18px; padding: 20px 48px;">
+      ⬇ הורד את צבע אדום Overlay
+    </a>
+    <p style="margin-top: 16px; font-size: 13px; color: var(--muted);">גרסה 1.0.0 · חינמי לחלוטין · ללא רישום</p>
+    <p style="margin-top: 10px; font-size: 13px; color: var(--muted);">מנהלי IT? <a href="https://tamir.co.il" style="color:var(--red); text-decoration:none;" target="_blank">הורד גרסת MSI</a></p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>נבנה באהבה 🇮🇱 · מבוסס על <a href="https://www.tzevaadom.co.il" target="_blank">tzevaadom.co.il</a></p>
+  <p style="margin-top: 8px;">קוד פתוח · <a href="#">GitHub</a></p>
+  <div style="margin-top: 28px; padding-top: 24px; border-top: 1px solid #1a1a1a; display: flex; gap: 28px; justify-content: center; flex-wrap: wrap;">
+    <a href="https://tamir.co.il" target="_blank">⚖️ עו"ד דורון תמיר</a>
+    <a href="https://tamir.co.il" target="_blank">🕵️ משחק המתחזה</a>
+    <a href="https://tamir.co.il" target="_blank">💼 LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
